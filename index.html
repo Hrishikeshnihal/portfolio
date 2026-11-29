@@ -1380,6 +1380,15 @@
   <script type="module" src="./scroll-expand-media.js"></script>
   <script type="module" src="./experience-section.js"></script>
   <script type="module" src="./hero-particle-portrait.js"></script>
-  <script type="module" src="./agentic-builder-intro.js"></script>
+  <script>
+    // Always ensure the website opens on the first page (hero)
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener('load', () => {
+      window.scrollTo(0, 0);
+    });
+  </script>
 </body>
 </html>
