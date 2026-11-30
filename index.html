@@ -206,14 +206,35 @@
     <!-- Left Spacer (keeps center nav balanced) -->
     <div class="hidden md:block w-[116px]" aria-hidden="true"></div>
 
-    <!-- Center Navigation Links (Pill with no unwanted wrapping) -->
-    <nav class="hidden md:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-600">
-      <a id="nav-home" class="nav-link px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
-      <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
-      <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
-      <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
-      <a id="nav-landing-pages" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">WORKS '26</a>
-      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SKILLS &amp; FOCUS</a>
+    <!-- Center Navigation Spacer (keeps header balanced when nav docks to right) -->
+    <div id="top-nav-spacer" class="hidden md:block flex-1 max-w-[640px] h-[44px]" aria-hidden="true"></div>
+
+    <!-- Single Morphing Navigation Bar (Top Center Pill -> Slides Right & Converts to Vertical Right-Aligned List) -->
+    <nav id="morph-nav" aria-label="Primary Navigation" class="hidden md:flex items-center gap-0.5 lg:gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-[11px] lg:text-xs font-semibold tracking-wider text-neutral-600 fixed top-6 left-6 xl:left-1/2 xl:-translate-x-1/2 z-40 transition-[background-color,border-color,box-shadow,color] duration-500 ease-out select-none">
+      <a id="nav-home" data-nav-id="home" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition-all duration-300 whitespace-nowrap" href="#home">
+        <span class="morph-nav-text transition-all duration-300">HOME</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
+      <a id="nav-about" data-nav-id="about" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#about">
+        <span class="morph-nav-text transition-all duration-300">ABOUT ME</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
+      <a id="nav-experience" data-nav-id="experience" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#experience">
+        <span class="morph-nav-text transition-all duration-300">EXPERIENCE</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
+      <a id="nav-projects" data-nav-id="projects" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#projects">
+        <span class="morph-nav-text transition-all duration-300">PROJECTS</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
+      <a id="nav-landing-pages" data-nav-id="landing-pages" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#landing-pages">
+        <span class="morph-nav-text transition-all duration-300">WORKS '26</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
+      <a id="nav-services" data-nav-id="services" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#services">
+        <span class="morph-nav-text transition-all duration-300">SKILLS &amp; FOCUS</span>
+        <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
+      </a>
     </nav>
 
     <!-- Right Social & Menu Links -->
@@ -1301,31 +1322,135 @@
 
     // Initialize application
     function initApp() {
+      const morphNav = document.getElementById('morph-nav');
+      const morphLinks = Array.from(document.querySelectorAll('.morph-nav-link'));
+      const darkSections = new Set(['about', 'experience', 'contact']);
+      const sections = document.querySelectorAll('section[id], main[id], footer[id]');
 
-      const sections = document.querySelectorAll('section[id], main[id]');
-      const navLinks = {
-        'home': document.getElementById('nav-home'),
-        'about': document.getElementById('nav-about'),
-        'experience': document.getElementById('nav-experience'),
-        'projects': document.getElementById('nav-projects'),
-        'services': document.getElementById('nav-services')
-      };
+      let currentActiveId = 'home';
+      let isDockedRight = false;
+
+      function applyNavStyles(activeId, docked) {
+        if (!morphNav) return;
+        const isDark = darkSections.has(activeId);
+        const mappedId = activeId === 'contact' ? 'services' : activeId;
+
+        if (docked) {
+          // Right-docked vertical stack with horizontal right-aligned text
+          morphNav.classList.remove('top-6', 'left-6', 'xl:left-1/2', 'xl:-translate-x-1/2', 'bg-white/95', 'border-[#E2E2E2]', 'rounded-full', 'shadow-sm', 'p-1', 'gap-0.5', 'lg:gap-1', 'items-center', 'text-neutral-600');
+          morphNav.classList.add('top-24', 'right-6', 'lg:right-10', 'flex-col', 'items-end', 'gap-2.5', 'bg-transparent', 'border-transparent', 'shadow-none', 'p-0');
+          morphNav.classList.toggle('text-white', isDark);
+          morphNav.classList.toggle('text-neutral-900', !isDark);
+
+          morphLinks.forEach(link => {
+            const target = link.getAttribute('data-nav-id');
+            const bar = link.querySelector('.morph-nav-bar');
+            link.classList.remove('px-4', 'py-2', 'rounded-full', 'border', 'border-neutral-300', 'border-transparent', 'hover:border-neutral-200', 'hover:border-black', 'text-black', 'hover:text-black', 'text-neutral-600');
+            link.classList.add('px-0', 'py-0.5', 'border-0');
+            if (bar) bar.classList.remove('hidden');
+
+            if (target === mappedId) {
+              link.classList.remove('text-[10px]', 'font-semibold', 'tracking-[0.08em]', 'opacity-45');
+              link.classList.add('text-[11px]', 'font-black', 'tracking-[0.34em]', 'opacity-100');
+              if (bar) {
+                bar.classList.remove('w-2');
+                bar.classList.add('w-7');
+              }
+            } else {
+              link.classList.remove('text-[11px]', 'font-black', 'tracking-[0.34em]', 'opacity-100');
+              link.classList.add('text-[10px]', 'font-semibold', 'tracking-[0.08em]', 'opacity-45', 'hover:opacity-90');
+              if (bar) {
+                bar.classList.remove('w-7');
+                bar.classList.add('w-2');
+              }
+            }
+          });
+        } else {
+          // Top-center horizontal pill
+          morphNav.classList.remove('top-24', 'right-6', 'lg:right-10', 'flex-col', 'items-end', 'gap-2.5', 'bg-transparent', 'border-transparent', 'shadow-none', 'p-0', 'text-white', 'text-neutral-900');
+          morphNav.classList.add('top-6', 'left-6', 'xl:left-1/2', 'xl:-translate-x-1/2', 'bg-white/95', 'border-[#E2E2E2]', 'rounded-full', 'shadow-sm', 'p-1', 'gap-0.5', 'lg:gap-1', 'items-center', 'text-neutral-600');
+
+          morphLinks.forEach(link => {
+            const target = link.getAttribute('data-nav-id');
+            const bar = link.querySelector('.morph-nav-bar');
+            link.classList.remove('px-0', 'py-0.5', 'border-0', 'text-[10px]', 'text-[11px]', 'font-semibold', 'font-black', 'tracking-[0.08em]', 'tracking-[0.34em]', 'opacity-45', 'opacity-100', 'hover:opacity-90');
+            link.classList.add('px-4', 'py-2', 'rounded-full', 'border');
+            if (bar) bar.classList.add('hidden');
+
+            if (target === mappedId) {
+              link.classList.add('border-neutral-300', 'text-black', 'hover:border-black');
+              link.classList.remove('border-transparent', 'hover:border-neutral-200', 'hover:text-black', 'text-neutral-600');
+            } else {
+              link.classList.remove('border-neutral-300', 'text-black', 'hover:border-black');
+              link.classList.add('border-transparent', 'hover:border-neutral-200', 'hover:text-black', 'text-neutral-600');
+            }
+          });
+        }
+      }
+
+      // FLIP animation: physically glides the nav links from top pill <-> right vertical stack
+      function morphWithFLIP(nextDocked) {
+        if (!morphNav || nextDocked === isDockedRight) return;
+
+        // 1. FIRST: measure each link's current viewport rect
+        const firstRects = morphLinks.map(el => el.getBoundingClientRect());
+
+        // 2. LAST: apply new layout state
+        isDockedRight = nextDocked;
+        applyNavStyles(currentActiveId, isDockedRight);
+
+        // 3. INVERT & PLAY: animate each link from its old position to its new position
+        const lastRects = morphLinks.map(el => el.getBoundingClientRect());
+        morphLinks.forEach((el, idx) => {
+          const dx = firstRects[idx].left - lastRects[idx].left;
+          const dy = firstRects[idx].top - lastRects[idx].top;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            el.animate([
+              { transform: `translate(${dx}px, ${dy}px)` },
+              { transform: 'translate(0px, 0px)' }
+            ], {
+              duration: 560,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              delay: idx * 24,
+              fill: 'both'
+            });
+          }
+        });
+      }
+
+      function handleScrollDock() {
+        const shouldDock = window.scrollY > 120;
+        if (shouldDock !== isDockedRight) {
+          morphWithFLIP(shouldDock);
+        }
+
+        const probeY = window.scrollY + window.innerHeight * 0.38;
+        let found = 'home';
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          if (probeY >= top && probeY < top + height) {
+            found = sec.getAttribute('id');
+          }
+        });
+        if (found !== currentActiveId) {
+          currentActiveId = found;
+          applyNavStyles(currentActiveId, isDockedRight);
+        }
+      }
+
+      window.addEventListener('scroll', handleScrollDock, { passive: true });
+      applyNavStyles('home', false);
+      handleScrollDock();
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
-            Object.keys(navLinks).forEach(k => {
-              if (navLinks[k]) {
-                if (k === id) {
-                  navLinks[k].classList.add('border-neutral-300', 'text-black');
-                  navLinks[k].classList.remove('border-transparent', 'text-neutral-600');
-                } else {
-                  navLinks[k].classList.remove('border-neutral-300', 'text-black');
-                  navLinks[k].classList.add('border-transparent', 'text-neutral-600');
-                }
-              }
-            });
+            if (id && id !== currentActiveId) {
+              currentActiveId = id;
+              applyNavStyles(currentActiveId, isDockedRight);
+            }
           }
         });
       }, { rootMargin: '-20% 0px -60% 0px' });
