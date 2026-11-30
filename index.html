@@ -218,8 +218,14 @@
 
     <!-- Right Social & Menu Links -->
     <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm">
-      <!-- Email -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:nihalhrishikesh@gmail.com" title="Email Hrishikesh Nihal" aria-label="Email">
+      <!-- Resume Button -->
+      <button type="button" onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-neutral-900 text-white hover:bg-neutral-700 text-[10px] font-bold tracking-wider uppercase transition cursor-pointer">
+        <span>RESUME</span>
+        <span>↗</span>
+      </button>
+
+      <!-- Email (Copies to Clipboard + Opens Mailto) -->
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="mailto:nihalhrishikesh@gmail.com" onclick="copyEmail(event)" title="Copy Email & Open Mail" aria-label="Email">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
       </a>
 
@@ -257,6 +263,7 @@
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
           <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">WORKS '26</a>
           <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SKILLS &amp; FOCUS</a>
+          <button type="button" onclick="toggleMobileMenu(); openResumeModal();" class="py-2 border-b border-neutral-100 text-left text-black hover:text-neutral-500">RESUME ↗</button>
           <button type="button" onclick="toggleMobileMenu(); openContactModal();" class="py-2 text-left text-black hover:underline">CONTACT</button>
         </nav>
       </div>
@@ -272,7 +279,7 @@
   <main class="relative max-w-[1400px] mx-auto px-6 md:px-14 pt-6 md:pt-12 pb-20 overflow-hidden" data-purpose="hero-section" id="home">
     <!-- Big Title Header -->
     <div class="text-center w-full mb-6 md:mb-10 relative z-0 select-none">
-      <h1 id="hero-title" class="text-[9.5vw] md:text-[8rem] lg:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
+      <h1 id="hero-title" class="text-[clamp(2.4rem,9vw,9.5rem)] font-extrabold uppercase leading-[0.85] tracking-tight">
         <span class="block">
           <span class="text-[#121212]">EXPLORE MY</span>
         </span>
@@ -334,11 +341,11 @@
   <!-- BEGIN: About Section (ScrollExpandMedia Component) -->
   <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh;">
     <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10">
-      <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Previous Starry Night Castle Background) -->
+      <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Monochrome GPU Silicon Architecture) -->
       <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
         <img
-          src="assets/about_starry_castle_hq.jpg?v=10"
-          alt="Monochrome Starry Night Castle Background"
+          src="assets/about_gpu_bg.jpg"
+          alt="Monochrome GPU Silicon Die Architecture"
           class="w-full h-full object-cover object-center"
         />
         <div class="absolute inset-0 bg-black/25"></div>
@@ -669,12 +676,19 @@
 
   <!-- BEGIN: Landing Pages Featured Projects (WorksWheel) Section -->
   <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="landing-pages-featured-projects" id="landing-pages">
-    <!-- Header with Title -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <!-- Header with Title & Category Filter Pills -->
+    <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div>
         <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
           PROJECTS &amp; OPEN SOURCE
         </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" id="works-filter-pills">
+        <button type="button" onclick="filterWorksCategory(1, this)" class="works-filter-pill px-4 py-1.5 rounded-full bg-black text-white text-[11px] font-bold tracking-wider uppercase transition cursor-pointer">All</button>
+        <button type="button" onclick="filterWorksCategory(1, this)" class="works-filter-pill px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-700 hover:border-black text-[11px] font-bold tracking-wider uppercase transition cursor-pointer">Systems &amp; C++</button>
+        <button type="button" onclick="filterWorksCategory(2, this)" class="works-filter-pill px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-700 hover:border-black text-[11px] font-bold tracking-wider uppercase transition cursor-pointer">AI &amp; LLMs</button>
+        <button type="button" onclick="filterWorksCategory(3, this)" class="works-filter-pill px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-700 hover:border-black text-[11px] font-bold tracking-wider uppercase transition cursor-pointer">Mobile &amp; Web</button>
+        <button type="button" onclick="filterWorksCategory(6, this)" class="works-filter-pill px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-700 hover:border-black text-[11px] font-bold tracking-wider uppercase transition cursor-pointer">Open Source</button>
       </div>
     </div>
 
@@ -779,7 +793,7 @@
 
       <!-- Action Button Pills -->
       <div class="flex flex-wrap items-center justify-center gap-3.5 mt-8 mb-20">
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="mailto:nihalhrishikesh@gmail.com">
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="mailto:nihalhrishikesh@gmail.com" onclick="copyEmail(event)">
           EMAIL
         </a>
         <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/hrishikesh-nihal/" target="_blank" rel="noopener">
@@ -788,7 +802,10 @@
         <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://github.com/Hrishikeshnihal" target="_blank" rel="noopener">
           GITHUB
         </a>
-        <button type="button" onclick="openContactModal()" class="px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105">
+        <button type="button" onclick="openResumeModal()" class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white cursor-pointer">
+          RESUME ↗
+        </button>
+        <button type="button" onclick="openContactModal()" class="px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105 cursor-pointer">
           CONTACT ME
         </button>
       </div>
@@ -1022,6 +1039,16 @@
       document.getElementById('modal-project-title').innerText = title;
       
       let html = '';
+      if (title.toLowerCase().includes('pinfold')) {
+        html += `
+          <div class="flex justify-center">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold tracking-wider uppercase">
+              <span>✓</span>
+              <span>Merged Pull Request · Tektrix/Pinfold #101</span>
+            </span>
+          </div>
+        `;
+      }
       if (data.src) {
         html += `
           <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
@@ -1380,7 +1407,115 @@
   <script type="module" src="./scroll-expand-media.js"></script>
   <script type="module" src="./experience-section.js"></script>
   <script type="module" src="./hero-particle-portrait.js"></script>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white text-neutral-950 text-xs font-mono font-bold tracking-wide shadow-[0_12px_40px_rgba(0,0,0,0.35)] border border-neutral-300">
+    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- MODAL: Printable Resume Summary Modal -->
+  <div id="resume-modal" onclick="if(event.target === this) closeResumeModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4 transition-opacity duration-200">
+    <div id="resume-modal-card" class="bg-white rounded-[28px] max-w-2xl w-full max-h-[90vh] overflow-y-auto no-scrollbar p-6 sm:p-8 shadow-2xl border border-neutral-200 transform scale-95 transition-transform duration-200 relative text-neutral-900">
+      <div class="flex items-start justify-between pb-5 mb-5 border-b border-neutral-200">
+        <div>
+          <h3 class="text-2xl font-black uppercase tracking-tight">HRISHIKESH NIHAL</h3>
+          <p class="text-xs font-semibold tracking-wider uppercase text-neutral-500 mt-1">Computer Engineering Student · Developer · AI &amp; Systems Enthusiast</p>
+          <p class="text-xs text-neutral-500 mt-0.5">Pune, Maharashtra, India · nihalhrishikesh@gmail.com</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-full bg-black text-white text-[11px] font-bold uppercase tracking-wider hover:bg-neutral-800 transition cursor-pointer">Print / PDF</button>
+          <button type="button" onclick="closeResumeModal()" class="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-500 hover:border-black hover:text-black transition cursor-pointer" aria-label="Close resume">✕</button>
+        </div>
+      </div>
+      <div class="space-y-5 text-xs leading-relaxed">
+        <div>
+          <h4 class="font-black uppercase tracking-wider text-neutral-400 mb-1.5">Education</h4>
+          <p class="font-bold text-sm text-neutral-900">Zeal College of Engineering &amp; Research, Pune</p>
+          <p class="text-neutral-600">B.Tech in Computer Engineering · SPPU — 2025 Pattern</p>
+        </div>
+        <div>
+          <h4 class="font-black uppercase tracking-wider text-neutral-400 mb-1.5">Technical Skills</h4>
+          <p><span class="font-bold">Hands-on:</span> JavaScript, Python, HTML, CSS, React, Next.js, Vite, Tailwind CSS, Node.js, Firebase Auth, Cloud Firestore, Ollama, Local LLMs (Qwen), Gemini &amp; Groq APIs, Git, GitHub, VS Code, Figma</p>
+          <p class="mt-1"><span class="font-bold">Exploring &amp; Improving:</span> C++ (DSA), Flutter, Dart, Android Fundamentals, PostgreSQL</p>
+        </div>
+        <div>
+          <h4 class="font-black uppercase tracking-wider text-neutral-400 mb-1.5">Key Projects &amp; Open Source</h4>
+          <ul class="space-y-1.5 text-neutral-700 list-disc pl-4">
+            <li><span class="font-bold text-black">Nothing Link:</span> Wireless Android-to-Windows integration (Kotlin, Jetpack Compose, C#, WPF, ADB, Scrcpy, Shizuku, WebRTC).</li>
+            <li><span class="font-bold text-black">Prompt-Ease AI:</span> Hybrid local + cloud AI app generator (Next.js, Vite, Ollama, Qwen, Gemini, Groq, Firebase).</li>
+            <li><span class="font-bold text-black">Hostel Management:</span> Cross-platform Flutter app with Cloud Firestore, local JSON fallback, and GLSL shaders.</li>
+            <li><span class="font-bold text-black">Tektrix/Pinfold (PR #101 — Merged):</span> Fixed tab movement safeguards for locked groups with Node.js regression tests.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-black uppercase tracking-wider text-neutral-400 mb-1.5">Career Objective</h4>
+          <p class="text-neutral-700">Seeking a paid technical internship in software engineering, AI applications, developer tools, graphics, or hardware-software integration (NVIDIA, AMD, gaming &amp; software companies).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    function copyEmail(e) {
+      if (e) e.preventDefault();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('nihalhrishikesh@gmail.com').then(() => {
+          showToast('nihalhrishikesh@gmail.com copied to clipboard ✓');
+        }).catch(() => {
+          showToast('Email: nihalhrishikesh@gmail.com');
+        });
+      } else {
+        showToast('Email: nihalhrishikesh@gmail.com');
+      }
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      const card = document.getElementById('resume-modal-card');
+      if (!modal || !card) return;
+      modal.classList.remove('pointer-events-none', 'opacity-0');
+      modal.classList.add('opacity-100');
+      card.classList.remove('scale-95');
+      card.classList.add('scale-100');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      const card = document.getElementById('resume-modal-card');
+      if (!modal || !card) return;
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100');
+      card.classList.remove('scale-100');
+      card.classList.add('scale-95');
+    }
+
+    function filterWorksCategory(targetIndex, btn) {
+      document.querySelectorAll('.works-filter-pill').forEach(pill => {
+        pill.className = 'works-filter-pill px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-700 hover:border-black text-[11px] font-bold tracking-wider uppercase transition cursor-pointer';
+      });
+      if (btn) {
+        btn.className = 'works-filter-pill px-4 py-1.5 rounded-full bg-black text-white text-[11px] font-bold tracking-wider uppercase transition cursor-pointer';
+      }
+      if (window.worksWheelInstance && typeof window.worksWheelInstance.to === 'function') {
+        window.worksWheelInstance.to(targetIndex);
+      }
+    }
+
     // Always ensure the website opens on the first page (hero)
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';

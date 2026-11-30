@@ -417,9 +417,13 @@ export function initWorksWheel(container, options = {}) {
   // Animation Loop (Single rAF pass writing direct DOM transforms)
   let frameId = 0;
   let isRunning = true;
+  let isWheelVisible = true;
 
   const draw = () => {
-    if (!isRunning) return;
+    if (!isRunning || !isWheelVisible) {
+      frameId = 0;
+      return;
+    }
     frameId = requestAnimationFrame(draw);
 
     const gap = target - turn;
@@ -473,6 +477,20 @@ export function initWorksWheel(container, options = {}) {
 
   frameId = requestAnimationFrame(draw);
 
+  // Pause 3D drum rAF loop when scrolled out of view
+  let wheelObserver = null;
+  if ("IntersectionObserver" in window) {
+    wheelObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isWheelVisible = entry.isIntersecting;
+        if (isWheelVisible && isRunning && !frameId) {
+          frameId = requestAnimationFrame(draw);
+        }
+      });
+    }, { threshold: 0.05 });
+    wheelObserver.observe(container);
+  }
+
   return {
     to,
     next: () => to(Math.min(last + 1, Math.round(target) + 1)),
@@ -482,6 +500,7 @@ export function initWorksWheel(container, options = {}) {
       isRunning = false;
       cancelAnimationFrame(frameId);
       ro.disconnect();
+      if (wheelObserver) wheelObserver.disconnect();
       stageEl.removeEventListener("wheel", onWheel);
       clearTimeout(settlingTimer);
     }

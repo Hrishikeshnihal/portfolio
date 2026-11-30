@@ -186,11 +186,15 @@
   }
 
   function render(now) {
+    if (!isHeroVisible) {
+      animId = null;
+      return;
+    }
     ctx.clearRect(0, 0, heroW, heroH);
 
     const elapsed = (now - startTime) / 1000;
-    const repulseRadius = 75;
-    const repulseForce = 18;
+    const repulseRadius = 105;
+    const repulseForce = 28;
 
     // Fade in the crisp monochrome portrait gently once dots are mostly assembled (1.1s -> 2.1s)
     const portraitAlpha = prefersReducedMotion
@@ -277,6 +281,20 @@
       }
     }, 180);
   });
+
+  // Pause animation loop when hero is scrolled out of view to save CPU/GPU
+  let isHeroVisible = true;
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isHeroVisible = entry.isIntersecting;
+        if (isHeroVisible && !animId && loadedImage) {
+          animId = requestAnimationFrame(render);
+        }
+      });
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
 
   window.reloadHeroPortrait = loadSource;
 
