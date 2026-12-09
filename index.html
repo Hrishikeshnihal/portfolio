@@ -195,8 +195,9 @@
       opacity: 1;
     }
   </style>
+<link rel="stylesheet" href="fieldbook.css">
 </head>
-<body class="antialiased text-[#111] bg-[#FAFAFA]">
+<body class="antialiased">
 
   <!-- Notification Toast Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -204,7 +205,7 @@
   <!-- BEGIN: Navigation Header -->
   <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-14 max-w-[1400px] mx-auto flex items-center justify-between" data-purpose="site-navigation">
     <!-- Left Spacer (keeps center nav balanced) -->
-    <div class="hidden md:block w-[116px]" aria-hidden="true"></div>
+    <a class="field-mark" href="#home">Hrishikesh Nihal</a>
 
     <!-- Center Navigation Spacer (keeps header balanced when nav docks to right) -->
     <div id="top-nav-spacer" class="hidden md:block flex-1 max-w-[640px] h-[44px]" aria-hidden="true"></div>
@@ -216,23 +217,23 @@
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
       <a id="nav-about" data-nav-id="about" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#about">
-        <span class="morph-nav-text transition-all duration-300">ABOUT ME</span>
+        <span class="morph-nav-text transition-all duration-300">ABOUT</span>
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
       <a id="nav-experience" data-nav-id="experience" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#experience">
-        <span class="morph-nav-text transition-all duration-300">EXPERIENCE</span>
+        <span class="morph-nav-text transition-all duration-300">JOURNEY</span>
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
       <a id="nav-projects" data-nav-id="projects" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#projects">
-        <span class="morph-nav-text transition-all duration-300">PROJECTS</span>
+        <span class="morph-nav-text transition-all duration-300">BUILD IDEAS</span>
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
       <a id="nav-landing-pages" data-nav-id="landing-pages" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#landing-pages">
-        <span class="morph-nav-text transition-all duration-300">WORKS '26</span>
+        <span class="morph-nav-text transition-all duration-300">INDEX</span>
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
       <a id="nav-services" data-nav-id="services" class="morph-nav-link group flex items-center justify-end gap-2 px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition-all duration-300 whitespace-nowrap" href="#services">
-        <span class="morph-nav-text transition-all duration-300">SKILLS &amp; FOCUS</span>
+        <span class="morph-nav-text transition-all duration-300">TOOLKIT</span>
         <span class="morph-nav-bar hidden h-[1.5px] w-2 rounded-full bg-current transition-all duration-300"></span>
       </a>
     </nav>
@@ -242,7 +243,7 @@
       <!-- Resume Button -->
       <button type="button" onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-neutral-900 text-white hover:bg-neutral-700 text-[10px] font-bold tracking-wider uppercase transition cursor-pointer">
         <span>RESUME</span>
-        <span>↗</span>
+        
       </button>
 
       <!-- Email (Copies to Clipboard + Opens Mailto) -->
@@ -281,7 +282,7 @@
           <a onclick="toggleMobileMenu()" href="#home" class="py-2 border-b border-neutral-100 hover:text-neutral-500">HOME</a>
           <a onclick="toggleMobileMenu()" href="#about" class="py-2 border-b border-neutral-100 hover:text-neutral-500">ABOUT ME</a>
           <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-neutral-100 hover:text-neutral-500">EXPERIENCE</a>
-          <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
+          <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">BUILD IDEAS</a>
           <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">WORKS '26</a>
           <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SKILLS &amp; FOCUS</a>
           <button type="button" onclick="toggleMobileMenu(); openResumeModal();" class="py-2 border-b border-neutral-100 text-left text-black hover:text-neutral-500">RESUME ↗</button>
@@ -297,186 +298,45 @@
   <!-- END: Navigation -->
 
   <!-- BEGIN: Hero Section -->
-  <main class="relative max-w-[1400px] mx-auto px-6 md:px-14 pt-6 md:pt-12 pb-20 overflow-hidden" data-purpose="hero-section" id="home">
-    <!-- Big Title Header -->
-    <div class="text-center w-full mb-6 md:mb-10 relative z-0 select-none">
-      <h1 id="hero-title" class="text-[clamp(2.4rem,9vw,9.5rem)] font-extrabold uppercase leading-[0.85] tracking-tight">
-        <span class="block">
-          <span class="text-[#121212]">EXPLORE MY</span>
-        </span>
-        <span class="block">
-          <span class="metallic-title">PORTFOLIO</span>
-        </span>
-      </h1>
+  <main id="home" class="field-hero" data-purpose="hero-section">
+  <div class="field-intro">
+    <h1 id="hero-title">Hrishikesh<br><em>Nihal.</em></h1>
+    <p class="field-role">Computer engineering student &amp; developer</p>
+    <p class="field-lede">I’m based in Pune and build tools for the web, Android, and Windows.</p>
+    <div class="field-actions"><a class="field-primary" href="#landing-pages">Explore my builds</a><a class="field-textlink" href="#about">Get to know me</a></div>
+  </div>
+  <figure class="field-portrait github-portrait">
+    <div id="hero-portrait-stage" class="hero-portrait-mask">
+      <img id="hero-portrait-img" src="assets/hero_portrait.png?v=2" alt="Hrishikesh Nihal — Computer Engineering Student &amp; Developer">
     </div>
+  </figure>
 
-    <!-- Center Headshot & Symmetrical Content Grid -->
-    <div class="relative grid grid-cols-1 md:grid-cols-12 items-center mt-2 md:-mt-6">
-      
-      <!-- Left Column: Identity & Arrow -->
-      <div class="md:col-span-3 flex flex-col items-start md:items-start pl-2 md:pl-6 order-2 md:order-1 pt-6 md:pt-0">
-        <span class="text-xs font-bold tracking-wider uppercase text-neutral-800 mb-2">HRISHIKESH NIHAL</span>
-        <span class="text-[11px] font-medium tracking-wider uppercase text-neutral-500 mb-6">COMP. ENG. · PUNE, INDIA</span>
-        <a class="circle-btn w-14 h-14 md:w-16 md:h-16 border-neutral-300" href="#about" aria-label="Scroll to About Section">
-          <svg class="w-5 h-5 text-neutral-800 transform rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </div>
-
-      <!-- Center Column: Stylized Black and White Headshot (in front of text) -->
-      <div class="md:col-span-6 flex justify-center order-1 md:order-2 relative z-10 -mt-16 md:-mt-36">
-        <div id="hero-portrait-stage" class="relative w-[320px] h-[400px] md:w-[480px] md:h-[580px] flex items-end justify-center hero-portrait-mask">
-          <img id="hero-portrait-img"
-               src="assets/hero_portrait.png?v=2" 
-               alt="Hrishikesh Nihal — Computer Engineering Student & Developer" 
-               class="w-full h-full object-contain object-bottom pointer-events-none select-none transition-transform duration-700 hover:scale-[1.02]">
-        </div>
-      </div>
-
-      <!-- Right Column: Pitch and Focus Areas -->
-      <div class="md:col-span-3 flex flex-col items-start md:items-end text-left order-3 pt-6 md:pt-0 pr-2 md:pr-6 space-y-10">
-        <!-- Pitch Quote -->
-        <p class="text-[11px] md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-700 max-w-[230px] text-left">
-          BUILDING IDEAS INTO FUNCTIONAL DIGITAL EXPERIENCES.
-        </p>
-
-        <!-- Focus List with hover interaction -->
-        <div class="flex flex-col space-y-3 text-[11px] md:text-xs font-semibold tracking-widest text-neutral-600 uppercase">
-          <a href="#services" onclick="selectService(0)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
-            <span>FULL-STACK WEB</span>
-          </a>
-          <a href="#services" onclick="selectService(1)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
-            <span>AI &amp; LOCAL LLMS</span>
-          </a>
-          <a href="#services" onclick="selectService(2)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
-            <span>SYSTEMS &amp; MOBILE</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </main>
+</main>
   <!-- END: Hero Section -->
 
   <!-- BEGIN: About Section (ScrollExpandMedia Component) -->
-  <section class="relative w-full bg-[#0D0D0D] text-white" id="about" style="min-height: 200vh;">
-    <div class="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col items-center justify-start z-10">
-      <!-- Background Ambient with dynamic opacity: 1 - scrollProgress (Monochrome GPU Silicon Architecture) -->
-      <div id="sem-bg-img" class="absolute inset-0 z-0 h-full w-full pointer-events-none transition-opacity duration-150 ease-out" style="will-change: opacity; transform: translateZ(0);">
-        <img
-          src="assets/about_gpu_bg.jpg"
-          alt="Monochrome GPU Silicon Die Architecture"
-          class="w-full h-full object-cover object-center"
-        />
-        <div class="absolute inset-0 bg-black/25"></div>
-      </div>
-
-      <!-- Centered Interactive Stage Container (Exact from React Component) -->
-      <div class="container mx-auto flex flex-col items-center justify-start relative z-10 w-full h-full">
-        <div class="flex flex-col items-center justify-center w-full h-[100dvh] relative">
-          
-          <!-- Expanding Media Card (Closed state: 300px x 400px, expands on scroll) -->
-          <div
-            id="sem-media-container"
-            class="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden shadow-2xl transition-none bg-[#07090E]"
-            style="width: 300px; height: 400px; max-width: 95vw; max-height: 85vh; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9); border: 1px solid rgba(255,255,255,0.35); will-change: width, height; backface-visibility: hidden;"
-          >
-            <!-- Media Image Container: fits 100% of the box without any letterboxing or cropping -->
-            <div class="relative w-full h-full overflow-hidden rounded-xl flex items-center justify-center bg-[#07090E]">
-              <!-- Crisp Base Image (GPU accelerated) -->
-              <img
-                id="sem-media-img"
-                src="assets/about_floating_light_hq.png?v=14"
-                alt="Hrishikesh Nihal — Engineering &amp; Digital Craft"
-                class="w-full h-full object-cover rounded-xl transition-none"
-                style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
-              />
-              <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
-              <img
-                id="sem-media-blur"
-                src="assets/about_floating_light_hq.png?v=14"
-                alt=""
-                aria-hidden="true"
-                class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
-                style="filter: blur(18px); transform: scale(1.08) translateZ(0); transform-origin: center; opacity: 1; will-change: opacity; backface-visibility: hidden;"
-              />
-              <!-- Subtle Gradient Overlay: protects top/bottom legibility while keeping the center 100% transparent -->
-              <div id="sem-media-overlay" class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85 rounded-xl transition-opacity duration-150 pointer-events-none"></div>
-
-              <!-- Minimal Aesthetic About Info - Perimeter Layout with Empty Center -->
-              <div
-                id="sem-media-content"
-                class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
-              >
-                <!-- Top Perimeter: Refined Monochrome Headline -->
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3">
-                  <h3 class="text-sm sm:text-lg md:text-xl font-extrabold uppercase tracking-tight text-white max-w-2xl">
-                    BUILDING IDEAS INTO FUNCTIONAL DIGITAL EXPERIENCES
-                  </h3>
-                  <span class="text-xs sm:text-sm font-mono tracking-wider uppercase text-neutral-300 shrink-0">
-                    PUNE, MAHARASHTRA, INDIA
-                  </span>
-                </div>
-
-                <!-- Center Zone: COMPLETELY OPEN & EMPTY - 100% unobscured view of artwork -->
-                <div class="flex-1 pointer-events-none min-h-[120px] md:min-h-[180px]"></div>
-
-                <!-- Bottom Perimeter: Disciplines, About Summary & Monochrome CTAs -->
-                <div class="pt-4 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <!-- About Me Summary & Disciplines -->
-                  <div class="max-w-2xl space-y-2.5">
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                      <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-white">B.TECH COMPUTER ENGINEERING</span>
-                      <div class="h-px bg-white/20 w-6"></div>
-                      <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-neutral-300">ZEAL COLLEGE OF ENGINEERING &amp; RESEARCH · 2025 PATTERN</span>
-                    </div>
-                    <p class="text-sm sm:text-base font-medium leading-relaxed tracking-wide uppercase text-neutral-200">
-                      HI, I'M HRISHIKESH NIHAL — A COMPUTER ENGINEERING STUDENT FROM PUNE EXPLORING FRONTEND &amp; BACKEND SYSTEMS, LOCAL LLMS, HARDWARE &amp; GPU TECH, AND GAMING. I LEARN BY BUILDING, BREAKING, DEBUGGING, AND IMPROVING REAL PROJECTS.
-                    </p>
-                  </div>
-
-                  <!-- Monochrome Action Buttons -->
-                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
-                    <button type="button" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2 cursor-pointer">
-                      <span>GET IN TOUCH</span>
-                      <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </button>
-                    <a href="#services" class="pointer-events-auto px-5 py-2.5 rounded-full border border-neutral-500 hover:border-white text-white text-xs font-bold tracking-wider uppercase transition-all duration-200">
-                      SKILLS
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card Subtitles (Translate Outward) -->
-            <div class="flex flex-col items-center text-center relative z-10 mt-4 pointer-events-none">
-              <p id="sem-date" class="text-xl md:text-2xl text-neutral-300 font-semibold tracking-wider uppercase transition-none drop-shadow">
-                BACKGROUND &amp; VISION
-              </p>
-              <p id="sem-scroll-prompt" class="text-neutral-400 font-medium text-xs tracking-widest uppercase transition-none mt-1 drop-shadow">
-                SCROLL TO EXPAND
-              </p>
-            </div>
-          </div>
-
-          <!-- Splitting Title Header (ABOUT translates left, ME translates right) -->
-          <div class="flex items-center justify-center text-center gap-2 sm:gap-4 w-full relative z-10 pointer-events-none flex-col" style="will-change: transform; backface-visibility: hidden;">
-            <h2 id="sem-title-first" class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
-              ABOUT
-            </h2>
-            <h2 id="sem-title-rest" class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight transition-none drop-shadow-2xl" style="will-change: transform, opacity;">
-              ME
-            </h2>
-          </div>
-
+  <section id="about" class="field-case field-about relative w-full text-white" aria-label="About me">
+  <div class="field-sticky sticky top-0 w-full overflow-hidden" style="height:100dvh">
+    <div id="sem-bg-img" class="field-blueprint" aria-hidden="true"></div>
+    <div class="field-case-index" aria-hidden="true">02 / A NOTE ABOUT ME <span>HRISHIKESH NIHAL · PUNE</span></div>
+    <div class="field-case-titles field-about-titles" aria-hidden="true"><span id="sem-title-first">About</span><span id="sem-title-rest">me.</span></div>
+    <div id="sem-media-container" class="field-window about-window">
+      <div class="about-window-grid" aria-hidden="true"></div>
+      <div id="sem-media-content" class="field-case-copy about-copy">
+        <div class="about-copy-heading">
+          <p class="field-label">A LITTLE ABOUT ME</p>
+          <h2>I learn by<br><em id="about-particle-title">building.</em></h2>
+        </div>
+        <div class="about-copy-body">
+          <p class="field-label about-focus-label">What I’m exploring now</p>
+          <p>I’m interested in what happens behind the screen, from how a search finds a match to how a phone talks to a PC.</p>
+          <a href="#landing-pages">See what I’ve built</a>
         </div>
       </div>
     </div>
-  </section>
+    <div class="field-case-hint"><span id="sem-date">WEB / ANDROID / SYSTEMS</span><span id="sem-scroll-prompt">SCROLL TO OPEN ↓</span></div>
+  </div>
+</section>
   <!-- END: About Section (ScrollExpandMedia Component) -->
 
   <!-- BEGIN: Experience Section ("Where I've Been" — Horizontal Cinematic Installation) -->
@@ -678,15 +538,16 @@
   <!-- END: Experience Section -->
 
   <!-- BEGIN: Featured Project Section -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="featured-projects" id="projects">
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="build-notes" id="projects">
     <!-- Header -->
     <div class="mb-8">
       <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-        FEATURED PROJECT
+        What I’d build next
       </h2>
     </div>
 
-    <!-- Dynamic Projects Content Area with FlexCarousel -->
+    <div class="field-deck-header"><p>Scroll over the deck or drag sideways to browse.</p><div class="field-deck-actions" aria-label="Build ideas deck controls"><button type="button" data-deck="ArrowLeft" aria-label="Previous build idea">←</button><button type="button" data-deck="ArrowRight" aria-label="Next build idea">→</button></div></div>
+    <!-- Build ideas carousel -->
     <div id="projects-content" class="w-full">
       <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 560px; position: relative;">
         <!-- FlexCarousel mounts here -->
@@ -701,7 +562,7 @@
     <div class="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div>
         <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-          PROJECTS &amp; OPEN SOURCE
+          Project index
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2" id="works-filter-pills">
@@ -727,7 +588,7 @@
     <!-- Centered Header -->
     <div class="text-center max-w-2xl mx-auto mb-14">
       <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900 mb-4">
-        TECHNICAL FOCUS &amp; SKILLS
+        My toolkit
       </h2>
       <p class="text-xs md:text-xs uppercase font-medium leading-relaxed tracking-wider text-neutral-500">
         HANDS-ON ENGINEERING ACROSS FULL-STACK WEB, AI INTEGRATIONS, AND SYSTEMS SOFTWARE — CONTINUOUSLY LEARNING AND BUILDING.
@@ -807,8 +668,8 @@
       
       <!-- Metallic Callout Headline -->
       <div class="w-full text-center py-6 md:py-10">
-        <h2 class="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
-          LET'S TALK
+        <h2 class="font-black uppercase leading-none tracking-tight footer-metallic-title footer-internship-title">
+          Open to software engineering internships
         </h2>
       </div>
 
@@ -1467,13 +1328,14 @@
 
   <!-- FlexCarousel Initialization (React Bits Component Engine) -->
   <script type="module">
-    import { initFlexCarousel, DEFAULT_ITEMS } from './flex-carousel.js';
+    import { initFlexCarousel } from './flex-carousel.js';
+    import { BUILD_IDEAS } from './build-notes.js';
 
     function startCarousel() {
       const container = document.getElementById('flex-carousel-container');
       if (container) {
         window.flexCarouselInstance = initFlexCarousel(container, {
-          items: DEFAULT_ITEMS,
+          items: BUILD_IDEAS,
           preset: 'liquid',
           intro: 'rise',
           cardHeight: 0.5,
@@ -1490,6 +1352,9 @@
       }
     }
 
+    document.querySelectorAll('[data-deck]').forEach(button => button.addEventListener('click', () => {
+      document.getElementById('flex-carousel-container').dispatchEvent(new KeyboardEvent('keydown',{key:button.dataset.deck,bubbles:true,cancelable:true}));
+    }));
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', startCarousel);
     } else {
@@ -1506,7 +1371,7 @@
       if (container) {
         const wheelInstance = initWorksWheel(container, {
           items: DEFAULT_WORKS,
-          label: "Works '26",
+          label: "Project index",
           action: "View",
           onSelect: (index, item) => {
             if (window.openProjectModal) {
@@ -1641,14 +1506,6 @@
       }
     }
 
-    // Always ensure the website opens on the first page (hero)
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-    window.addEventListener('load', () => {
-      window.scrollTo(0, 0);
-    });
   </script>
 </body>
 </html>

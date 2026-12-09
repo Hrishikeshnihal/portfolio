@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <rect width="1000" height="640" fill="#555166"/>
+  <g fill="none" stroke="#f7f1de" stroke-opacity=".47">
+    <rect x="36" y="35" width="928" height="570"/>
+    <path d="M58 102h884M58 544h884"/>
+  </g>
+  <g fill="#f7f1de" font-family="monospace" font-size="22" letter-spacing="2">
+    <text x="58" y="76">HRISHIKESH NIHAL / BUILD IDEAS</text>
+    <text x="942" y="76" text-anchor="end">04 / 04</text>
+    <text x="58" y="580">SEE WHAT GREW SINCE LAST WEEK</text>
+  </g>
+  <g fill="none" stroke="#f7f1de" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="614" y="148" width="290" height="208" rx="8"/><path d="M614 188h290m-246 133h202"/><rect x="667" y="263" width="40" height="58" rx="3"/><rect x="738" y="235" width="40" height="86" rx="3"/><rect x="809" y="212" width="40" height="109" rx="3"/>
+  </g>
+  <text x="55" y="505" fill="#f7f1de" font-family="Georgia,serif" font-size="75" letter-spacing="-3">Where did my storage go?</text>
+</svg>

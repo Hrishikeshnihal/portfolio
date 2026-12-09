@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <rect width="1000" height="640" fill="#d9ddd5"/>
+  <g fill="none" stroke="#33423c" stroke-opacity=".47">
+    <rect x="36" y="35" width="928" height="570"/>
+    <path d="M58 102h884M58 544h884"/>
+  </g>
+  <g fill="#33423c" font-family="monospace" font-size="22" letter-spacing="2">
+    <text x="58" y="76">HRISHIKESH NIHAL / BUILD IDEAS</text>
+    <text x="942" y="76" text-anchor="end">03 / 04</text>
+    <text x="58" y="580">TRACE AN ANSWER BACK TO THE LOG</text>
+  </g>
+  <g fill="none" stroke="#33423c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="606" y="146" width="300" height="212" rx="9"/><path d="M606 191h300m-252 38h200m-200 90h167"/><rect x="640" y="252" width="234" height="44" rx="4"/><path d="M656 274h156"/><circle cx="632" cy="168" r="3"/><circle cx="648" cy="168" r="3"/>
+  </g>
+  <text x="55" y="505" fill="#33423c" font-family="Georgia,serif" font-size="81" letter-spacing="-3">Ask my logs</text>
+</svg>

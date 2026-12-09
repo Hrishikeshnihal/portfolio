@@ -1,10 +1,11 @@
+import { makePanelWheelHandler } from './panel-wheel.js';
 import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'https://esm.sh/ogl@1.0.11';
 
 export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
 
 export const DEFAULT_ITEMS = [
   {
-    src: 'assets/projects/nothing-link.png',
+    src: 'assets/fieldbook/nothing-link.svg',
     alt: 'Nothing Link — Wireless Smartphone-to-PC Integration',
     title: 'Nothing Link',
     subtitle: 'Systems Engineering · Android / Windows',
@@ -15,7 +16,7 @@ export const DEFAULT_ITEMS = [
     link: 'https://github.com/Hrishikeshnihal/Nothing-Link'
   },
   {
-    src: 'assets/projects/prompt-ease-ai.png',
+    src: 'assets/fieldbook/prompt-ease-ai.svg',
     alt: 'Prompt-Ease AI — Prompt-to-Application Generator',
     title: 'Prompt-Ease AI',
     subtitle: 'AI-Powered Application Development',
@@ -25,7 +26,7 @@ export const DEFAULT_ITEMS = [
     deliverables: ['Prompt-to-UI generation workflow', 'Local LLM + cloud model integration', 'Media & auth pipeline']
   },
   {
-    src: 'assets/projects/hostel-management.png',
+    src: 'assets/fieldbook/hostel-management.svg',
     alt: 'Hostel Management System',
     title: 'Hostel Management System',
     subtitle: 'Mobile Development · Backend & Database',
@@ -36,7 +37,7 @@ export const DEFAULT_ITEMS = [
     link: 'https://github.com/Hrishikeshnihal/hostel-management'
   },
   {
-    src: 'assets/projects/safeway.png',
+    src: 'assets/fieldbook/safeway.svg',
     alt: 'Safeway — Road-Hazard Reporting Web App',
     title: 'Safeway',
     subtitle: 'Web Application · Reporting Infrastructure',
@@ -46,7 +47,7 @@ export const DEFAULT_ITEMS = [
     deliverables: ['Hazard reporting workflow', 'Cloud Firestore data model', 'Administrative review interface']
   },
   {
-    src: 'assets/projects/reddit-clone-dsa.png',
+    src: 'assets/fieldbook/reddit-clone-dsa.svg',
     alt: 'Reddit Clone — Data Structures Project in C++',
     title: 'Reddit Clone (DSA)',
     subtitle: 'Computer Science · Data Structures & Algorithms',
@@ -56,7 +57,7 @@ export const DEFAULT_ITEMS = [
     deliverables: ['Post & comment tree operations', 'Search indexing', 'DSA-driven core architecture']
   },
   {
-    src: 'assets/projects/pinfold-pr-101.png',
+    src: 'assets/fieldbook/pinfold-pr-101.svg',
     alt: 'Pinfold — Open Source Contribution (PR #101 Merged)',
     title: 'Pinfold (PR #101 — Merged)',
     subtitle: 'Open Source Contribution · Tektrix/Pinfold',
@@ -1168,28 +1169,14 @@ export function initFlexCarousel(container, options = {}) {
     start();
   };
 
-  const onWheel = (e) => {
+  const onWheel = makePanelWheelHandler(container, direction => {
     const s = settings;
-    if (!s || e.ctrlKey) return;
-    let dx = e.deltaX;
-    let dy = e.deltaY;
-    if (e.shiftKey && Math.abs(dx) < Math.abs(dy)) {
-      dx = dy;
-      dy = 0;
-    }
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
-    const horizontal = Math.abs(dx) > Math.abs(dy);
-    if (!horizontal && !s.captureWheel) return;
-    e.preventDefault();
+    if(!s || !slots.length) return;
     skipIntro();
     interactedAt = performance.now();
-    if (closeFocus()) return;
-    const delta = Math.max(-120, Math.min(120, (horizontal ? dx : dy) * unit));
-    goal += delta * 1.25;
-    mode = 'wheel';
-    wheelAt = performance.now();
-    start();
-  };
+    closeFocus();
+    step(metrics(s), direction);
+  }, () => Boolean(settings?.captureWheel && slots.length > 1));
 
   const onKeyDown = (e) => {
     const s = settings;

@@ -14,7 +14,7 @@ export function initScrollExpandMedia() {
   const scrollPrompt = document.getElementById('sem-scroll-prompt');
   const mediaContent = document.getElementById('sem-media-content');
 
-  const ASPECT_RATIO = 1024 / 546; // ≈ 1.875457875
+  const ASPECT_RATIO = 1040 / 575; // ≈ 1.875457875
 
   let isMobile = window.innerWidth < 768;
   window.addEventListener('resize', () => {
@@ -23,17 +23,18 @@ export function initScrollExpandMedia() {
   }, { passive: true });
 
   let rafScheduled = false;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
   function applyFrame(progress) {
     // Initial closed shape: exact 300px x 400px as before
-    const startW = isMobile ? 280 : 300;
-    const startH = isMobile ? 360 : 400;
+    const startW = isMobile ? Math.min(220, innerWidth * .64) : 420;
+    const startH = isMobile ? 290 : 250;
 
     // Fully expanded size matching the image aspect ratio (1024 / 546)
     const maxWByViewport = window.innerWidth * 0.94;
     const maxWByHeight = (window.innerHeight * 0.86) * ASPECT_RATIO;
-    const endW = Math.min(maxWByViewport, maxWByHeight);
-    const endH = endW / ASPECT_RATIO;
+    const endW = Math.min(maxWByViewport, maxWByHeight, 1060);
+    const endH = isMobile ? Math.min(window.innerHeight * .76, 505) : endW / ASPECT_RATIO;
 
     const currentW = startW + progress * (endW - startW);
     const currentH = startH + progress * (endH - startH);
@@ -107,6 +108,7 @@ export function initScrollExpandMedia() {
 
   function renderFrame() {
     rafScheduled = false;
+    if (motion.matches) { applyFrame(1); return; }
     const rect = section.getBoundingClientRect();
     const windowHeight = window.innerHeight;
     const totalDist = section.offsetHeight - windowHeight;

@@ -1,0 +1,169 @@
+:root{--paper:#f4f0e5;--ink:#17244a;--blue:#233fc3;--navy:#141f4d;--line:#c8c8d2;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:var(--blue);color:#fff}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6e8bff;outline-offset:5px}
+header[data-purpose=site-navigation]{background:var(--paper);border-bottom:1px solid var(--line);max-width:none;padding:18px max(4.8vw,20px);gap:20px}
+.field-mark{display:inline-flex;flex:none;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 12px/1.1 var(--mono);letter-spacing:.06em}
+.field-mark b{display:grid;place-items:center;background:var(--blue);color:white;width:36px;height:36px;border-radius:4px;font:800 15px var(--mono)}
+.field-mark small{font-size:9px;color:#525d78;font-weight:500;white-space:nowrap}
+#morph-nav:not(.is-docked):not(.docked){border-radius:8px}
+#home.field-hero{position:relative;isolation:isolate;overflow:hidden;max-width:1536px;margin:auto;padding:clamp(35px,6vw,96px) max(5.5vw,22px) 24px;min-height:min(785px,calc(100svh - 72px));display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);column-gap:clamp(16px,4vw,54px);row-gap:28px;align-content:center;align-items:center}
+.field-intro{position:relative;z-index:12}
+.field-label{font:700 11px/1.35 var(--mono);letter-spacing:.10em;margin:0;text-transform:uppercase}
+.field-intro .field-label{color:var(--blue);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.field-intro .field-label span{display:inline-block;border:1px solid #7585c7;padding:6px 8px;border-radius:3px}
+#hero-title{font-weight:900;font-size:clamp(3.75rem,7.6vw,8.9rem);line-height:.82;letter-spacing:-.073em;margin:27px 0 26px;text-transform:none}
+#hero-title em{font:italic 400 1.035em/.98 Georgia,serif;letter-spacing:-.085em;color:var(--blue)}
+.field-role{font-weight:800;margin-bottom:9px;font-size:clamp(15px,1.4vw,19px)}
+.field-lede{max-width:37ch;margin-bottom:27px;color:#3f4a68;line-height:1.57;font-size:clamp(14px,1.4vw,17px)}
+.field-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;font-weight:700;font-size:13px}
+.field-primary{display:inline-flex;align-items:center;gap:20px;background:var(--blue);color:white;padding:12px 15px;border-radius:4px}
+.field-primary:hover{background:#142993}.field-textlink{color:var(--blue);border-bottom:1px solid currentColor;padding-block:4px}
+.field-portrait{margin:0;position:relative;min-width:0;height:clamp(370px,42vw,553px);display:flex;align-items:flex-end;justify-content:center;border:1px solid #a4b2e6;background:#dfe6fc;overflow:hidden}
+.field-portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4d6bd72b 1px,transparent 1px),linear-gradient(#4d6bd72b 1px,transparent 1px);background-size:31px 31px;mask-image:linear-gradient(#000,transparent 91%)}
+.field-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.field-orbit i{position:absolute;width:55%;aspect-ratio:1;border:1px solid #6882d5;border-radius:50%}
+.field-orbit i:nth-child(2){width:69%;border-style:dashed}.field-orbit i:nth-child(3){width:86%;border-color:#9dadde}
+.field-orbit span{position:absolute;top:14px;left:14px;font:700 9px var(--mono);letter-spacing:.10em;color:#253d9b}
+#hero-portrait-stage{position:relative;width:86%;height:92%;display:flex;align-items:flex-end;justify-content:center}
+#hero-portrait-img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.field-portrait figcaption{position:absolute;inset:auto 0 0;background:#dce4ffeb;border-top:1px solid #97a8e0;color:#213985;z-index:11;display:flex;justify-content:space-between;gap:8px;padding:12px 13px;font:700 9px var(--mono);letter-spacing:.07em}
+.field-hero-index{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;color:#47577d;font:700 9px var(--mono);letter-spacing:.09em}
+.field-case{min-height:200vh;background:#142363}
+.field-sticky{isolation:isolate}
+.field-blueprint{position:absolute;inset:0;background:linear-gradient(90deg,#b0bdff1a 1px,transparent 1px),linear-gradient(#b0bdff1a 1px,transparent 1px),#182664;background-size:52px 52px}
+.field-case-index,.field-case-hint{position:absolute;left:5.5vw;right:5.5vw;display:flex;justify-content:space-between;gap:7px;z-index:4;color:#dbe4ff;border-color:#c5d3ff68;font:700 10px var(--mono);letter-spacing:.095em;pointer-events:none}
+.field-case-index{top:6%;padding-bottom:12px;border-bottom-width:1px}
+.field-case-hint{bottom:6%;padding-top:12px;border-top-width:1px}
+.field-case-titles{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;gap:.18em;justify-content:center;pointer-events:none;white-space:nowrap;color:white;font-weight:850;letter-spacing:-.075em;font-size:clamp(38px,7vw,112px);text-shadow:0 2px 24px #141f48}
+.field-window{position:absolute;isolation:isolate;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;overflow:hidden;background:#1734a6;border:1px solid #99b3ff;border-radius:9px;box-shadow:0 25px 65px #0813334d;will-change:width,height}
+.field-diagram{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.field-blur{filter:blur(13px);transform:scale(1.06)}
+#sem-media-overlay{position:absolute;inset:0;background:linear-gradient(transparent 64%,#142366 88%)}
+.field-case-copy{position:absolute;z-index:3;inset:auto 0 0;color:#fff;background:#142366;padding:17px 22px 21px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:end;gap:20px;opacity:0}
+.field-case-copy h2{font-size:clamp(22px,3vw,38px);line-height:1;letter-spacing:-.06em;font-weight:850;margin-top:5px}
+.field-case-copy>p{font-size:clamp(12px,1.25vw,15px);line-height:1.55;color:#e0e9ff}.field-case-copy code{color:#e7f5a3;font-weight:bold}
+#experience,#exp-sticky-viewport{background-color:#151d40!important}
+#exp-horizontal-stage .exp-panel{border-inline-start:1px solid #8596ff38}
+#exp-horizontal-stage .exp-panel h2,#exp-horizontal-stage .exp-panel h3{color:#eff2ff!important}
+#exp-ticker-top,#exp-ticker-bottom{color:#8392dc70}
+#projects,#landing-pages,#services{max-width:1400px;padding-block:clamp(50px,7vw,100px)}
+#projects h2,#landing-pages h2,#services h2{color:var(--ink);text-transform:none;letter-spacing:-.075em;font-size:clamp(2.1rem,5.4vw,5rem);line-height:1;font-weight:850}
+#projects h2::before,#landing-pages h2::before,#services h2::before{content:"03 / BUILD IDEAS";display:block;margin-bottom:14px;color:var(--blue);font:750 11px var(--mono);letter-spacing:.12em}
+#landing-pages h2::before{content:"04 / ARCHIVE"}#services h2::before{content:"05 / CAPABILITIES"}
+#flex-carousel-container{border:1px solid #abb7e3;border-radius:6px!important;background:#e1e6f5!important}
+.field-deck-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 16px;color:#3f4a68}
+.field-deck-header p{font-size:15px;line-height:1.4}.field-deck-actions{display:flex;gap:7px}
+.field-deck-actions button{min-width:44px;min-height:44px;border:1px solid #7384ca;border-radius:5px;font:800 20px var(--mono);color:var(--blue)}
+.field-deck-actions button:hover{background:var(--blue);color:white}
+#works-wheel-container{border:1px solid #abb7e3;border-radius:6px;background:#e8ecfa}
+#services .accordion-item{border-radius:6px;border-color:#b5bedb}
+#services .accordion-item.active{background:#2036a2}
+#contact{background:var(--navy)!important}
+#contact h2{color:#f0f0e8!important;background:none!important;-webkit-text-fill-color:#f0f0e8;letter-spacing:-.085em;text-transform:none;font-size:clamp(3.2rem,9vw,9rem);line-height:.91}
+#contact a{color:#e6ecff}
+@media(max-width:767px){
+ #home.field-hero{grid-template-columns:minmax(0,1fr);row-gap:24px;padding-top:35px}
+ #hero-title{font-size:clamp(3.15rem,12vw,5.6rem);line-height:.86;margin:19px 0 18px}
+ .field-portrait{height:clamp(284px,88vw,405px)}
+ .field-hero-index span:nth-child(2){display:none}
+ .field-case-titles{flex-direction:column;align-items:center;gap:0;line-height:.93}
+ .field-diagram{object-fit:contain;object-position:center 25%}
+ #sem-media-overlay{background:none}
+ .field-case-copy{grid-template-columns:1fr;padding:14px 15px 15px;gap:9px}
+ .field-case-copy .field-label{font-size:9px}
+ #flex-carousel-container{height:410px!important}
+ .field-case-index,.field-case-hint{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .field-case{min-height:100dvh}
+ .field-case-titles,.field-case-hint{display:none}
+ #hero-portrait-canvas{display:none!important}
+ #hero-portrait-img{opacity:1!important}
+}
+
+/* About Me: a typography-first folio, using the existing scroll-expansion geometry. */
+.field-about{background:#142363}
+.field-about-titles{letter-spacing:-.06em}
+.field-about-titles #sem-title-rest,
+.about-copy h2 em{font:italic 400 1.02em/.98 Georgia,serif;letter-spacing:-.075em}
+.field-about-titles #sem-title-rest{color:#edf2bd}
+.about-window{background:#1b35af}
+.about-window-grid{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse at 12% 100%,#4768e3 0,transparent 67%),
+ repeating-linear-gradient(135deg,#c3d1ff1c 0,#c3d1ff1c 1px,transparent 1px,transparent 19px);
+ mask-image:linear-gradient(90deg,#000 25%,transparent 92%)}
+.about-copy{top:0;bottom:0;background:none;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);align-items:center;gap:clamp(26px,6vw,92px);padding:clamp(26px,5vw,76px)}
+.about-copy .field-label{color:#e8edff;font-size:12px;letter-spacing:.14em;margin-bottom:18px}
+.about-copy h2{font-size:clamp(3.4rem,7.7vw,7.2rem);font-weight:850;letter-spacing:-.078em;line-height:.85;margin:0;color:#fff}
+.about-copy h2 em{color:#f1f5b7}
+.about-copy-body{border-left:1px solid #bdcaff83;padding-left:clamp(18px,3vw,42px);max-width:32ch;font-size:clamp(15px,1.34vw,20px);line-height:1.54;color:#f0f3ff}
+.about-copy-body p+p{margin-top:14px}
+.about-copy-body a{display:inline-block;margin-top:17px;color:#f1f5b7;border-bottom:1px solid currentColor;font-weight:750}
+@media(max-width:767px){
+ .about-copy{grid-template-columns:1fr;gap:20px;align-content:center;padding:22px}
+ .about-copy h2{font-size:clamp(2.65rem,11vw,4.5rem)}
+ .about-copy .field-label{font-size:10px;margin-bottom:11px}
+ .about-copy-body{border-left:0;border-top:1px solid #bdcaff83;padding:12px 0 0;line-height:1.41}
+ .about-copy-body p+p{margin-top:10px}
+ .about-copy-body a{margin-top:12px}
+}
+@media(max-width:767px) and (max-height:630px){
+ .about-copy{gap:13px;padding:15px}
+ .about-copy h2{font-size:clamp(2.2rem,9vw,3.5rem)}
+ .about-copy-body{font-size:14px}
+}
+
+/* Warm-neutral surfaces let the portrait and typography carry the design. */
+:root{--paper:#f7f6f2;--ink:#1c2234;--blue:#303d80;--navy:#202637;--line:#d7d6d0}
+header[data-purpose=site-navigation]{background:#f7f6f2}
+.field-mark b{background:#292f47}
+#home.field-hero{background:transparent}
+.field-portrait{background:#eeede7;border:1px solid #d9d7ce;border-radius:4px;box-shadow:0 1px 0 #fff inset}
+.field-portrait::before{display:none}
+.field-portrait-label{position:absolute;top:16px;left:16px;font:650 10px var(--mono);letter-spacing:.12em;color:#565c6d}
+.field-portrait figcaption{background:#eeede7;border-top:1px solid #d9d7ce;color:#565c6d}
+.field-portrait.github-portrait{background:transparent;border:0;box-shadow:none;height:auto}
+.github-portrait #hero-portrait-stage{width:min(100%,480px);height:auto;aspect-ratio:480/580}
+@media(max-width:767px){.github-portrait #hero-portrait-stage{width:min(100%,320px);aspect-ratio:320/400}}
+#home > #hero-portrait-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.portrait-flight{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:38}
+.field-about,.field-blueprint{background:#252b3c}
+.field-blueprint{background:radial-gradient(ellipse at 50% 58%,#333a50 0,#242a3a 72%)}
+.about-window{border-color:#65718e;background:#333b53;box-shadow:0 22px 66px #10131c4d}
+.about-window-grid{background:linear-gradient(110deg,#49536d,transparent 78%);mask-image:none}
+.field-about-titles #sem-title-rest,.about-copy h2 em,.about-copy-body a{color:#eee5ba}
+#experience,#exp-sticky-viewport{background:#292e41!important}
+#exp-ticker-top,#exp-ticker-bottom{color:#8d96b370}
+#flex-carousel-container,#works-wheel-container{border-color:#d0cec7;background:#ecebe5!important}
+#services .accordion-item{border-color:#d0cec7}
+#services .accordion-item.active{background:#343c60}
+
+/* Keep the letterhead simple; the real interaction is in the portrait. */
+.field-mark{font-size:clamp(.8rem,1.15vw,1rem);line-height:1.18;letter-spacing:-.025em;font-family:inherit;font-weight:750}
+#hero-title{margin-top:0}
+.portrait-shape{position:absolute;top:13px;right:13px;z-index:14;background:#f7f6f2;color:#22283d;border:1px solid #c8c7c0;border-radius:4px;padding:7px 10px;line-height:1.15;font-family:inherit;font-size:12px;font-weight:650;min-height:36px}
+.portrait-shape[hidden]{display:none}
+.portrait-shape:hover{background:#fff;border-color:#73798f}
+.portrait-shape:disabled{opacity:.62}
+.field-portrait figcaption.portrait-help{font-family:inherit;font-size:12px;font-weight:500;letter-spacing:0}
+@media (hover:none),(prefers-reduced-motion:reduce){.portrait-help{visibility:hidden}}
+
+/* Preserve normal touch-page scrolling when a swipe begins vertically. */
+#works-wheel-container [role="listbox"]{touch-action:pan-y;pointer-events:auto}
+
+/* The portrait hands a few dots to the About heading. The text is always native. */
+#about-particle-title{position:relative;display:inline-block}
+#about-particle-title::after{
+ content:"";position:absolute;left:0;right:0;bottom:-.115em;height:3px;
+ background:radial-gradient(circle at 1.5px 50%,currentColor 0 1px,transparent 1.35px) left center/5px 3px repeat-x;
+ opacity:var(--about-particle-line,1);pointer-events:none
+}
+.portrait-flight.about-particle-flight{z-index:39}
+
+.about-copy-body .about-focus-label{margin-bottom:0;text-transform:uppercase}
+.about-copy-body .about-focus-label + p{margin-top:10px}
+#contact .footer-internship-title{
+ font-size:clamp(1.85rem,6.8vw,6.5rem);
+ max-width:19ch;margin-inline:auto;text-wrap:balance;overflow-wrap:normal
+}

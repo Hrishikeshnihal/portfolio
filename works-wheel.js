@@ -1,5 +1,6 @@
+import { makePanelWheelHandler } from './panel-wheel.js';
 /**
- * WorksWheel - 3D Vertical Drum & Ring Portfolio Index Component
+ * WorksWheel - 3D Horizontal Drum & Ring Portfolio Index Component
  * Vanilla JavaScript Implementation of the WorksWheel React Component
  */
 
@@ -15,9 +16,7 @@ const TITLE = 0.088; // ring label and front-card title
 const INDEX = 0.032; // the index down the right-hand side
 const CULL = 1.6;
 
-const WHEEL_UNITS = 240;
 const DRAG_UNITS = 240;
-const SETTLE = 140;
 const EASE = 0.14;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -27,9 +26,9 @@ const bowAt = (drumDeg, bow) => -bow * (1 - Math.cos(rad(drumDeg)));
 
 function place(ringDeg, drumDeg, ringR, drumR, bow, m) {
   return (
-    `translateX(${m * bowAt(drumDeg, bow)}px)` +
+    `translateY(${m * bowAt(drumDeg, bow) * .24}px)` +
     ` rotateZ(${(1 - m) * ringDeg}deg) translateY(${-(1 - m) * ringR}px)` +
-    ` rotateX(${m * drumDeg}deg) translateZ(${m * drumR}px)`
+    ` rotateY(${m * drumDeg}deg) translateZ(${m * drumR}px)`
   );
 }
 
@@ -38,8 +37,8 @@ export const DEFAULT_WORKS = [
     title: "Nothing Link",
     subtitle: "Systems Engineering · Android / Windows",
     description: "Wireless smartphone-to-PC integration system connecting Android devices with Windows desktops via a native WPF control app, Android companion app, ADB/Scrcpy, Shizuku, H.265 video streaming, and a WebRTC tunnel.",
-    image: "assets/projects/nothing-link.png",
-    src: "assets/projects/nothing-link.png",
+    image: "assets/fieldbook/nothing-link.svg",
+    src: "assets/fieldbook/nothing-link.svg",
     link: "https://github.com/Hrishikeshnihal/Nothing-Link",
     stats: "Wireless & USB Mirroring • H.265 Streaming • Screen-Off Mode • Remote Hotspot",
     tools: ["Kotlin", "Jetpack Compose", "C#", "WPF", "PowerShell", "Node.js", "ADB", "Scrcpy", "Shizuku", "Firebase", "WebRTC"],
@@ -49,8 +48,8 @@ export const DEFAULT_WORKS = [
     title: "Prompt-Ease AI",
     subtitle: "AI-Powered Application Development",
     description: "An AI application-generation project designed to turn prompts into application interfaces and development workflows by combining local AI models with cloud-based AI services.",
-    image: "assets/projects/prompt-ease-ai.png",
-    src: "assets/projects/prompt-ease-ai.png",
+    image: "assets/fieldbook/prompt-ease-ai.svg",
+    src: "assets/fieldbook/prompt-ease-ai.svg",
     stats: "Hybrid Local + Cloud AI • Ollama & Qwen + Gemini & Groq",
     tools: ["Next.js", "Vite", "Firebase Auth", "Cloudinary", "Ollama", "Qwen", "Gemini", "Groq"],
     deliverables: ["Prompt-to-interface generator", "Local LLM + cloud AI pipeline", "Auth & media management"]
@@ -59,8 +58,8 @@ export const DEFAULT_WORKS = [
     title: "Hostel Management",
     subtitle: "Mobile Development · Backend & Database",
     description: "Cross-platform hostel management application simplifying resident administration, room allocation, and attendance tracking using Provider state, Cloud Firestore sync, local JSON offline fallback, and GLSL fragment shaders.",
-    image: "assets/projects/hostel-management.png",
-    src: "assets/projects/hostel-management.png",
+    image: "assets/fieldbook/hostel-management.svg",
+    src: "assets/fieldbook/hostel-management.svg",
     link: "https://github.com/Hrishikeshnihal/hostel-management",
     stats: "Cloud Firestore Sync • Local JSON Fallback • GLSL Shader UI",
     tools: ["Flutter", "Dart", "Firebase Firestore", "Provider", "GLSL"],
@@ -70,8 +69,8 @@ export const DEFAULT_WORKS = [
     title: "Safeway",
     subtitle: "Web Application · Reporting Infrastructure",
     description: "A road-hazard reporting web application built around structured hazard reporting infrastructure and an administrative dashboard using Firebase and Cloud Firestore.",
-    image: "assets/projects/safeway.png",
-    src: "assets/projects/safeway.png",
+    image: "assets/fieldbook/safeway.svg",
+    src: "assets/fieldbook/safeway.svg",
     stats: "Road-Hazard Reporting • Administrative Dashboard",
     tools: ["Firebase", "Cloud Firestore", "Web Application", "Admin Interface"],
     deliverables: ["Hazard submission infrastructure", "Firestore database schema", "Administrative triage dashboard"]
@@ -80,8 +79,8 @@ export const DEFAULT_WORKS = [
     title: "Reddit Clone (DSA)",
     subtitle: "Computer Science · Data Structures in C++",
     description: "An educational Reddit-inspired application implementing core social-platform functionality—posts, comments, and search—through explicit data structures and algorithms in C++.",
-    image: "assets/projects/reddit-clone-dsa.png",
-    src: "assets/projects/reddit-clone-dsa.png",
+    image: "assets/fieldbook/reddit-clone-dsa.svg",
+    src: "assets/fieldbook/reddit-clone-dsa.svg",
     stats: "C++ Implementation • Posts, Comments & Algorithmic Search",
     tools: ["C++", "Data Structures", "Algorithms", "Search"],
     deliverables: ["Post & comment data structures", "Search operations", "Educational DSA architecture"]
@@ -90,8 +89,8 @@ export const DEFAULT_WORKS = [
     title: "Pinfold PR #101",
     subtitle: "Open Source Contribution · Merged",
     description: "Merged pull request on Tektrix/Pinfold addressing tab movement restrictions involving locked groups, implementing storage safeguards, and adding regression tests using the Node.js test runner.",
-    image: "assets/projects/pinfold-pr-101.png",
-    src: "assets/projects/pinfold-pr-101.png",
+    image: "assets/fieldbook/pinfold-pr-101.svg",
+    src: "assets/fieldbook/pinfold-pr-101.svg",
     link: "https://github.com/Tektrix/pinfold/pull/101",
     stats: "Status: Merged on GitHub • Tektrix/pinfold#101",
     tools: ["Open Source", "JavaScript", "Node.js Test Runner", "Storage Logic"],
@@ -129,7 +128,7 @@ export function initWorksWheel(container, options = {}) {
   stageEl.tabIndex = 0;
   stageEl.role = "listbox";
   stageEl.setAttribute("aria-label", label);
-  stageEl.className = "absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:-outline-offset-4 active:cursor-grabbing";
+  stageEl.className = "absolute inset-0 cursor-grab touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-neutral-900 focus-visible:-outline-offset-4 active:cursor-grabbing";
 
   // Wheel (preserve-3d anchor)
   const wheelEl = document.createElement("div");
@@ -143,12 +142,13 @@ export function initWorksWheel(container, options = {}) {
     card.id = `works-wheel-${i}`;
     card.role = "option";
     card.setAttribute("aria-selected", i === 0 ? "true" : "false");
-    card.className = "group absolute cursor-pointer pointer-events-auto [backface-visibility:hidden]";
+    card.className = "group absolute cursor-pointer pointer-events-none [backface-visibility:hidden]";
     card.style.transformStyle = "preserve-3d";
     card.style.willChange = "transform, opacity";
 
     const face = document.createElement("div");
-    face.className = "relative block w-full h-full overflow-hidden rounded-2xl bg-white border border-neutral-300/80 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_28px_50px_-10px_rgba(0,0,0,0.22)] hover:border-neutral-500";
+    face.dataset.worksCardFace = "";
+    face.className = "relative block w-full h-full pointer-events-auto overflow-hidden rounded-2xl bg-white border border-neutral-300/80 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_28px_50px_-10px_rgba(0,0,0,0.22)] hover:border-neutral-500";
     face.style.willChange = "transform";
     face.style.transformOrigin = "center center";
 
@@ -253,7 +253,7 @@ export function initWorksWheel(container, options = {}) {
     <svg class="w-3 h-3 text-neutral-500 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span>SCROLL OR DRAG DRUM TO CYCLE</span>
+    <span>SCROLL ON A CARD OR DRAG SIDEWAYS</span>
   `;
   section.appendChild(hintPill);
 
@@ -315,43 +315,32 @@ export function initWorksWheel(container, options = {}) {
     target = clamp(next, 0, last + 1);
   }
 
-  // Wheel interaction
-  let settlingTimer = null;
-  const onWheel = (event) => {
-    const delta = event.deltaY;
-    if (delta === 0) return;
-
-    const canScrollDown = delta > 0 && target < last + 0.98;
-    const canScrollUp = delta < 0 && target > 0.02;
-
-    if (canScrollDown || canScrollUp) {
-      event.preventDefault();
-      event.stopPropagation();
-      const next = target + delta / WHEEL_UNITS;
-      to(next);
-      clearTimeout(settlingTimer);
-      settlingTimer = setTimeout(() => {
-        to(Math.round(target));
-      }, SETTLE);
-    }
-  };
+  // Use the browser’s hit test on the transformed card face, not the stage box.
+  const stepOnWheel = makePanelWheelHandler(stageEl, direction => {
+    const current = Math.round(target);
+    to(current === 0 && direction > 0 ? Math.min(last + 1, 2) : current + direction);
+  }, () => count > 1);
+  function onWheel(event) {
+    if (!event.target.closest?.("[data-works-card-face]")) return;
+    stepOnWheel(event);
+  }
   stageEl.addEventListener("wheel", onWheel, { passive: false });
 
   // Pointer drag interaction
   let isPointerDown = false;
-  let dragStartY = 0;
+  let dragStartX = 0;
   let dragDelta = 0;
 
   stageEl.addEventListener("pointerdown", (event) => {
     if (event.target.closest("button")) return;
     isPointerDown = true;
-    dragStartY = event.clientY;
+    dragStartX = event.clientX;
     dragDelta = 0;
   });
 
   stageEl.addEventListener("pointermove", (event) => {
     if (!isPointerDown) return;
-    const diff = dragStartY - event.clientY;
+    const diff = dragStartX - event.clientX;
     dragDelta += Math.abs(diff);
     if (dragDelta > 4) {
       try {
@@ -361,7 +350,7 @@ export function initWorksWheel(container, options = {}) {
       } catch (_) {}
     }
     to(target + diff / DRAG_UNITS);
-    dragStartY = event.clientY;
+    dragStartX = event.clientX;
   });
 
   const endDrag = (event) => {
@@ -456,7 +445,8 @@ export function initWorksWheel(container, options = {}) {
           bow,
           m
         );
-        card.style.opacity = m > 0.5 && Math.abs(d) > CULL ? "0" : "1";
+        // Culled cards must not catch mouse input in apparently empty space.
+        card.style.visibility = m > 0.5 && Math.abs(d) > CULL ? "hidden" : "visible";
         card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
       }
       const face = card ? card.firstElementChild : null;

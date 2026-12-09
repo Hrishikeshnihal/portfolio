@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <rect width="1000" height="640" fill="#333a50"/>
+  <g fill="none" stroke="#f0e9d8" stroke-opacity=".47">
+    <rect x="36" y="35" width="928" height="570"/>
+    <path d="M58 102h884M58 544h884"/>
+  </g>
+  <g fill="#f0e9d8" font-family="monospace" font-size="22" letter-spacing="2">
+    <text x="58" y="76">HRISHIKESH NIHAL / BUILD IDEAS</text>
+    <text x="942" y="76" text-anchor="end">02 / 04</text>
+    <text x="58" y="580">SEE WHAT SPIKED DURING A DROPPED FRAME</text>
+  </g>
+  <g fill="none" stroke="#f0e9d8" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="599" y="151" width="308" height="198" rx="9"/><path d="M599 194h308m-270 118h234m-236-91v91m15-35 44-6 46 8 32-56 18 53 35-8 33 5"/><circle cx="772" cy="223" r="4"/>
+  </g>
+  <text x="55" y="505" fill="#f0e9d8" font-family="Georgia,serif" font-size="76" letter-spacing="-3">Why did my game stutter?</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <rect width="1000" height="640" fill="#dedbd2"/>
+  <g fill="none" stroke="#303449" stroke-opacity=".47">
+    <rect x="36" y="35" width="928" height="570"/>
+    <path d="M58 102h884M58 544h884"/>
+  </g>
+  <g fill="#303449" font-family="monospace" font-size="22" letter-spacing="2">
+    <text x="58" y="76">HRISHIKESH NIHAL / BUILD IDEAS</text>
+    <text x="942" y="76" text-anchor="end">01 / 04</text>
+    <text x="58" y="580">FIND FILES BY WHAT’S INSIDE THEM</text>
+  </g>
+  <g fill="none" stroke="#303449" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="610" y="158" width="284" height="198" rx="9"/><path d="M610 207h284m-240 39h128m-128 32h185m-185 32h104"/><circle cx="845" cy="182" r="8"/><path d="m851 188 8 8"/>
+  </g>
+  <text x="55" y="505" fill="#303449" font-family="Georgia,serif" font-size="76" letter-spacing="-3">Search without internet</text>
+</svg>
