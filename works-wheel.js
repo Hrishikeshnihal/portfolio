@@ -1,6 +1,6 @@
 import { makePanelWheelHandler } from './panel-wheel.js';
 /**
- * WorksWheel - 3D Horizontal Drum & Ring Portfolio Index Component
+ * WorksWheel - 3D Vertical Drum & Ring Portfolio Index Component
  * Vanilla JavaScript Implementation of the WorksWheel React Component
  */
 
@@ -26,9 +26,9 @@ const bowAt = (drumDeg, bow) => -bow * (1 - Math.cos(rad(drumDeg)));
 
 function place(ringDeg, drumDeg, ringR, drumR, bow, m) {
   return (
-    `translateY(${m * bowAt(drumDeg, bow) * .24}px)` +
+    `translateX(${m * bowAt(drumDeg, bow)}px)` +
     ` rotateZ(${(1 - m) * ringDeg}deg) translateY(${-(1 - m) * ringR}px)` +
-    ` rotateY(${m * drumDeg}deg) translateZ(${m * drumR}px)`
+    ` rotateX(${m * drumDeg}deg) translateZ(${m * drumR}px)`
   );
 }
 
